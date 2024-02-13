@@ -1,11 +1,8 @@
----
-title: Layout
-layout: docs
-permalink: /docs/layout
-nav_order: 2
----
+# Layout
 
-<p class="headline">Simple and basic classes to build efficent <em>macro</em> and <em>micro</em> layouts.</p>
+<p class="lead">Simple and basic classes to build efficent <em>macro</em> and <em>micro</em> layouts.</p>
+
+Simple and basic classes to build efficent macro and micro layouts.
 
 The intent of theses classes is to provide basic styles to use on layout creation. They can either be directed uppon macro or micro layout, organising elements on the page or guiding components.
 
@@ -59,13 +56,14 @@ In order to fix a common footer problem and to properly display it at the page b
 
 ### Flow
 
-<p class="lead">The flow is a first level container used for content. It has a fixed max width and is centered inside its parent.</p>
+The flow **is the river bed that drive content through the website**. It is a class is given to any element that need to *go with the flow*.
+
+This class make an element with a fixed max width, relative to media size, and center it inside its parent.
 
 <figure class="figure">
   <img class="figure-image" src="{{ page.url | append: '/flow@2x.png' | relative_url }}" alt="">
 </figure>
 
-{{ page.url }}
 
 It is sized to the `@max-width` of the layout. It is intended to be used with base structural elements like *main* or *article*, but it may apply on other elements if needed. Within is parent, multiple flows can be appear, but they are not built to be nested.
 
