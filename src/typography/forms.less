@@ -51,7 +51,8 @@ select {
 textarea {
 	display: block;
 	overflow-x: auto;
-	vertical-align: 0%;
+  // Property is ignored due to the display. With 'display: block', vertical-align should not be used.less(propertyIgnoredDueToDisplay)
+	// vertical-align: 0%;
 	word-wrap: break-word;
 	word-break: break-word;
   white-space: unset;
@@ -80,7 +81,7 @@ textarea {
 ) {
 
   input[type=range].@{class} {
-    -webkit-appearance: none;
+   appearance: none;
     @main();
   }
 
@@ -90,7 +91,7 @@ textarea {
   }
 
   input[type=range].@{class}::-webkit-slider-thumb {
-    -webkit-appearance: none;
+    appearance: none;
     @thumb();
   }
 
