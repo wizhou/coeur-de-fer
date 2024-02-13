@@ -1,25 +1,126 @@
+// Build helper classes for @palette map
+
+each(@palette, {
+  // Remove the @ from the key to avoid is getting into the class name.
+  @color-name: replace(@key, '@', '');
+
+  .palette {
+    &-color-@{color-name} {
+      color: @value;
+    }
+
+    &-background-color-@{color-name} {
+      background-color: @value;
+    }
+
+    &-border-color-@{color-name} {
+      border-color: @value;
+    }
+
+    &-outline-color-@{color-name} {
+      outline-color: @value;
+    }
+  }
+});
+
+// Build helper classes for @colors map
+
+each(@colors, {
+  // Remove the @ from the key to avoid is getting into the class name.
+  @color-name: replace(@key, '@', '');
+
+  .colors {
+    &-color-@{color-name} {
+      color: @value;
+    }
+
+    &-background-color-@{color-name} {
+      background-color: @value;
+    }
+
+    &-border-color-@{color-name} {
+      border-color: @value;
+    }
+
+    &-outline-color-@{color-name} {
+      outline-color: @value;
+    }
+  }
+});
 
 
-.color {
-  each(@set1, .(@color-value, @color-key) {
+
+.palette {
+  // For each color of the @palette map.
+  each(@palette, .(@color-value, @color-key) {
+
+    // Remove the @ from the key to avoid it doubling in the variable lookup.
     @color-name: replace(@color-key, '@', '');
 
+    // For each tints of the @tints map.
     each(@tints, .(@tint-value, @tint-key) {
-      @tint-name: replace(@tint-key, '@', '');
-      @operation: @tints[@@tint-name][operation];
-      @amount: @tints[@@tint-name][amount];
-      @method: @tints[@@tint-name][method];
 
-      &-@{color-name}-@{tint-name} {
-        background-color: .color-operation(@set1[@@color-name], @operation, @amount, @method)[]
+    // Remove the @ from the key to avoid it doubling in the variable lookup.
+      @tint-name: replace(@tint-key, '@', '');
+
+      // make a classes for the color / tink pair
+      &-background-color-@{color-name}-@{tint-name} {
+        background-color: .get-color(@palette[@@color-name], @tints[@@tint-name])[]
+      }
+
+      &-border-color-@{color-name}-@{tint-name} {
+        border-color: .get-color(@palette[@@color-name], @tints[@@tint-name])[]
+      }
+
+      &-color-@{color-name}-@{tint-name} {
+        color: .get-color(@palette[@@color-name], @tints[@@tint-name])[]
+      }
+
+      &-outline-color-@{color-name}-@{tint-name} {
+        outline-color: .get-color(@palette[@@color-name], @tints[@@tint-name])[]
       }
     });
   });
 }
 
-.get-color(@color-name, @tint) {
-  @operation: @tints[@@tint][operation];
-  @amount: @tints[@@tint][amount];
-  @method: @tints[@@tint][method];
-  @result: .color-operation(@set1[@@color-name], @operation, @amount, @method)[]
+.colors {
+  // For each color of the @palette map.
+  each(@colors, .(@color-value, @color-key) {
+
+    // Remove the @ from the key to avoid it doubling in the variable lookup.
+    @color-name: replace(@color-key, '@', '');
+
+    // For each tints of the @tints map.
+    each(@tints, .(@tint-value, @tint-key) {
+
+    // Remove the @ from the key to avoid it doubling in the variable lookup.
+      @tint-name: replace(@tint-key, '@', '');
+
+      // make a classes for the color / tink pair
+      &-background-color-@{color-name}-@{tint-name} {
+        background-color: .get-color(@colors[@@color-name], @tints[@@tint-name])[]
+      }
+
+      &-border-color-@{color-name}-@{tint-name} {
+        border-color: .get-color(@colors[@@color-name], @tints[@@tint-name])[]
+      }
+
+      &-color-@{color-name}-@{tint-name} {
+        color: .get-color(@colors[@@color-name], @tints[@@tint-name])[]
+      }
+
+      &-outline-color-@{color-name}-@{tint-name} {
+        outline-color: .get-color(@colors[@@color-name], @tints[@@tint-name])[]
+      }
+    });
+  });
+}
+
+// .get-color is a faster way to call for a color operation.
+.get-color(@color, @tint) {
+  @operation: @tint[operation];
+  @amount: @tint[amount];
+  @method: @tint[method];
+
+  @result: .color-operation(@color, @operation, @amount, @method)[];
 }
