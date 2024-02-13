@@ -10,16 +10,9 @@ i {
 
 mark,
 .mark {
-  background-color: @colors[@light][primary];
-  color: @colors[@light][background];
+  background-color: @colors[@primary];
+  color: @colors[@background];
   padding: 0.2em;
-
-  & when (@color-scheme[dark] = true) {
-    @media (prefers-color-scheme: dark) {
-      background-color: @colors[@dark][primary];
-      color: @colors[@dark][background];
-    }
-  }
 }
 
 del {
@@ -47,12 +40,6 @@ sub {
 
 hr {
   border: 0px;
-  border-top: 1px solid @colors[@light][border];
+  border-top: 1px solid @colors[@border];
   margin: 2rem 0rem;
-
-  & when (@color-scheme[dark] = true) {
-    @media (prefers-color-scheme: dark) {
-      border-color: @colors[@dark][border];
-    }
-  }
 }

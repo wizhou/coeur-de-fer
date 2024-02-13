@@ -3,8 +3,8 @@ a,
   display: inline;
   border-bottom-width: 1px;
   border-bottom-style: solid;
-  border-bottom-color: @colors[@light][text];
-  color: @colors[@light][text];
+  border-bottom-color: @colors[@text];
+  color: @colors[@text];
   transition: color 0.3s ease, border-color 0.3s ease;
 
   &-inline-block {
@@ -15,14 +15,8 @@ a,
     display: block;
   }
 
-  & when (@color-scheme[dark] = true) {
-    @media (prefers-color-scheme: dark) {
-      border-bottom-color: @colors[@dark][text];
-      color: @colors[@dark][text];
-    }
-  }
-
   .link-theme(@color) {
+    //Todo: Move the function outside of the link class
     &:hover,
     &.is-hover {
       /* Darken color if not enough contrast */
@@ -32,18 +26,6 @@ a,
         darken(@color, 30%)
       );
       border-bottom-color: @color;
-
-      & when (@color-scheme[dark] = true) {
-        @media (prefers-color-scheme: dark) {
-          /* Lighten color is not enough contrast */
-          color: if(
-            luma(@color) > 50,
-            @color,
-            lighten(@color, 30%)
-          );
-          border-bottom-color: @color;
-        }
-      }
     }
 
     &:active,
@@ -59,51 +41,30 @@ a,
     }
   }
 
-  .link-theme(@colors[@light][primary]);
+  .link-theme(@colors[@primary]);
 
   &-secondary {
-    .link-theme(@colors[@light][secondary]);
+    .link-theme(@colors[@secondary]);
   }
 
   &:disabled,
   &.is-disabled {
-    color: fade(@colors[@light][text], 45%) !important;
-    border-color: fade(@colors[@light][text], 33%) !important;
+    color: fade(@colors[@text], 45%) !important;
+    border-color: fade(@colors[@text], 33%) !important;
     cursor: default;
     pointer-events: none;
-
-    & when (@color-scheme[dark] = true) {
-      @media (prefers-color-scheme: dark) {
-        color: fade(@colors[@dark][text], 45%) !important;
-        border-color: fade(@colors[@dark][text], 33%) !important;
-      }
-    }
   }
 
   /* A cleaner looking link. */
 
   &-clean {
-    border-color: @colors[@light][background];
-    color: fade(@colors[@light][text], 70%);
-
-    & when (@color-scheme[dark] = true) {
-      @media (prefers-color-scheme: dark) {
-        border-color: @colors[@dark][background];
-        color: fade(@colors[@dark][text], 70%);
-      }
-    }
+    border-color: @colors[@background];
+    color: fade(@colors[@text], 70%);
 
     &:hover,
     &.is-hover {
-      border-color: fade(@colors[@light][textOffset], 70%);
-      color: @colors[@light][textOffset];
-
-      & when (@color-scheme[dark] = true) {
-        @media (prefers-color-scheme: dark) {
-          border-color: fade(@colors[@dark][textOffset], 70%);
-          color: @colors[@dark][textOffset];
-        }
-      }
+      border-color: .get-color(@colors[@text], @tints[@brittle])[];
+      color: .get-color(@colors[@text], @tints[@minor])[];
     }
   }
 
