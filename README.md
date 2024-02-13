@@ -6,7 +6,7 @@
 
 It's not assuming which component you will be using, on the contrary, this tool is about helping you build the composants you need.
 
-On a practical level, `Coeur-de-fer` is a library of Less `mixins` and `function` to be used during framework creation. They handle common and precise CSS processing for **layout**, **paint** and **composite** stage of building.
+On a practical level, `Coeur-de-fer` is a library of **Less** `mixins` and `function` to be used during framework creation. They handle common and precise CSS processing for **layout**, **paint** and **composite** stage of building.
 
 Documentation : (https://wizhou.github.io/coeur-de-fer/)
 
@@ -33,4 +33,4 @@ Cœur-de-fer is in active developement. Feel free to contribute or to get in tou
 
 ## License
 
-This project is licensed under GNU General Public License v3.0.
+This project is licensed under MIT X11.
