@@ -8,9 +8,9 @@
     line-height: 1.5;
 
     border-radius: 0.2em;
-    border: 1px solid @colors[@light][border];
+    border: 1px solid @colors[@border];
 
-    color: tint(@colors[@light][text], 10%);
+    color: tint(@colors[@text], 10%);
 
     font-size: 1em;
     white-space: nowrap;
@@ -23,8 +23,8 @@
 
     &:focus,
     &.is-focus {
-      color: @colors[@light][text];
-      box-shadow: 0 0 0 0.16em tint(@colors[@light][primary], 60%);
+      color: @colors[@text];
+      box-shadow: 0 0 0 0.16em tint(@colors[@primary], 60%);
       outline: none;
     }
   }
@@ -39,11 +39,11 @@
     &-input {
 
       &[type="checkbox"] {
-        -webkit-appearance: checkbox;
+        appearance: checkbox;
       }
 
       &[type="radio"] {
-        -webkit-appearance: radio;
+        appearance: radio;
       }
 
       position: absolute;
@@ -56,8 +56,4 @@
 label {
   display: inline-block;
   margin-bottom: @typography[base-margin];
-}
-
-input {
-
 }

@@ -57,16 +57,6 @@
       lighten(@text, 40%),
       lighten(@background, 40%)
     );
-
-    & when (@color-scheme[dark] = true) {
-      @media (prefers-color-scheme: dark) {
-        color: if(
-          luma($background-color) < 50,
-          darken(@text, 40%),
-          darken(@background, 40%)
-        );
-      }
-    }
   }
 }
 
@@ -184,41 +174,26 @@ button {
   /* Classic state */
 
   .button-theme(
-    @primary: @colors[@light][primary],
-    @background: @colors[@light][background],
-    @text: @colors[@light][text],
-    @light-text: @colors[@light][background],
-    @border: @colors[@light][border],
-    @disabled-background: @colors[@light][background],
-    @disabled-text: @colors[@light][text]
+    @primary: @colors[@primary],
+    @background: @colors[@background],
+    @text: @colors[@text],
+    @light-text: @colors[@background],
+    @border: @colors[@border],
+    @disabled-background: @colors[@background],
+    @disabled-text: @colors[@text]
   );
-
-  /* Dark theme state */
-  & when (@color-scheme[dark] = true) {
-    @media (prefers-color-scheme: dark) {
-      .button-theme(
-        @primary: @colors[@dark][primary],
-        @background: @colors[@dark][background],
-        @text: @colors[@dark][text],
-        @light-text: @colors[@dark][background],
-        @border: @colors[@dark][border],
-        @disabled-background: @colors[@dark][background],
-        @disabled-text: @colors[@dark][text]
-      );
-    }
-  }
 
   /* Primary state */
 
   &-primary {
     .button-theme(
-      @primary: darken(@colors[@light][primary], 20%),
-      @background: @colors[@light][primary],
-      @text: @colors[@light][background],
-      @light-text: @colors[@light][background],
-      @border: @colors[@light][primary],
-      @disabled-background: @colors[@light][primary],
-      @disabled-text: @colors[@light][background]
+      @primary: .get-color(@colors[@primary], @tints[@dark])[],
+      @background: @colors[@primary],
+      @text: @colors[@background],
+      @light-text: @colors[@background],
+      @border: @colors[@primary],
+      @disabled-background: @colors[@primary],
+      @disabled-text: @colors[@background]
     );
   }
 
@@ -226,13 +201,13 @@ button {
 
   &-secondary {
     .button-theme(
-      @primary: darken(@colors[@light][secondary], 20%),
-      @background: @colors[@light][secondary],
-      @text: @colors[@light][text],
-      @light-text: @colors[@light][text],
-      @border: @colors[@light][secondary],
-      @disabled-background: @colors[@light][secondary],
-      @disabled-text: @colors[@light][background]
+      @primary: .get-color(@colors[@secondary], @tints[@dark])[],
+      @background: @colors[@secondary],
+      @text: @colors[@text],
+      @light-text: @colors[@text],
+      @border: @colors[@secondary],
+      @disabled-background: @colors[@secondary],
+      @disabled-text: @colors[@background]
     );
   }
 
@@ -240,13 +215,13 @@ button {
 
   &-success {
     .button-theme(
-      @primary: darken(@colors[@light][success], 20%),
-      @background: @colors[@light][success],
-      @text: @colors[@light][text],
-      @light-text: @colors[@light][text],
-      @border: @colors[@light][success],
-      @disabled-background: @colors[@light][success],
-      @disabled-text: @colors[@light][background]
+      @primary: .get-color(@colors[@success], @tints[@dark])[],
+      @background: @colors[@success],
+      @text: @colors[@text],
+      @light-text: @colors[@text],
+      @border: @colors[@success],
+      @disabled-background: @colors[@success],
+      @disabled-text: @colors[@background]
     );
   }
 
@@ -254,18 +229,18 @@ button {
 
   &-danger {
     .button-theme(
-      @primary: darken(@colors[@light][danger], 20%),
-      @background: @colors[@light][danger],
-      @text: @colors[@light][text],
-      @light-text: @colors[@light][text],
-      @border: @colors[@light][danger],
-      @disabled-background: @colors[@light][danger],
-      @disabled-text: @colors[@light][background]
+      @primary: .get-color(@colors[@danger], @tints[@dark])[],
+      @background: @colors[@danger],
+      @text: @colors[@text],
+      @light-text: @colors[@text],
+      @border: @colors[@danger],
+      @disabled-background: @colors[@danger],
+      @disabled-text: @colors[@background]
     );
   }
 
   &-clean {
-    color: @colors[@light][text];
+    color: @colors[@text];
     background-color: transparent;
     border-color: transparent;
 
@@ -275,7 +250,7 @@ button {
   }
 
   &-link {
-    color: @colors[@light][text];
+    color: @colors[@text];
     background-color: transparent;
     border-color: transparent;
 
@@ -284,20 +259,9 @@ button {
     &.is-active,
     &[data-active='true'] {
       text-decoration: underline;
-        color: @colors[@light][textOffset] !important;
+      color: .get-color(@colors[@danger], @tints[@brittle])[] !important;
       background-color: transparent !important;
       border-color: transparent !important;
-    }
-  }
-
-  /* Dark theme state */
-  & when (@color-scheme[dark] = true) {
-    @media (prefers-color-scheme: dark) {
-      &-clean {
-        color: @colors[@dark][text];
-        background-color: transparent;
-        border-color: transparent;
-      }
     }
   }
 
