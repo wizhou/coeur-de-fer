@@ -1,0 +1,41 @@
+// Arrondit un coin spécifique ('tl', 'tr', 'br', 'bl'), un côté ou tous les coins
+.border-radius(@corner: null, @unit) when (@corner = 'tl') {
+  border-radius: @unit 0 0 0;
+}
+
+.border-radius(@corner: null, @unit) when (@corner = 'tr') {
+  border-radius: 0 @unit 0 0;
+}
+
+.border-radius(@corner: null, @unit) when (@corner = 'br') {
+  border-radius: 0 0 @unit 0;
+}
+
+.border-radius(@corner: null, @unit) when (@corner = 'bl') {
+  border-radius: 0 0 0 @unit;
+}
+
+.border-radius(@corner: null, @unit) when (@corner = null) {
+  border-radius: @unit;
+}
+
+.border-radius-top-box(@unit) {
+  border-radius: @unit @unit 0 0;
+}
+
+.border-radius-right-box(@unit) {
+  border-radius: 0 @unit @unit 0;
+}
+
+.border-radius-bottom-box(@unit) {
+  border-radius: 0 0 @unit @unit;
+}
+
+.border-radius-left-box(@unit) {
+  border-radius: @unit 0 0 @unit;
+}
+
+// Applique un dégradé CSS (linear, radial, conic)
+.gradient(@type: @boxes[gradient-type]; @colors: @boxes[gradient-colors]; @dir: @boxes[gradient-dir]) {
+  background: ~"@{type}-gradient(@{dir}, @{colors})";
+}

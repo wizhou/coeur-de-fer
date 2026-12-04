@@ -1,0 +1,7 @@
+.scale-type(
+  @exponent: 0,
+  @base: @typography[base-font-size],
+  @ratio: @typography[base-type-ratio]
+) {
+  @result: (@base * pow(@ratio, @exponent));
+}

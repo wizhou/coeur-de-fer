@@ -1,0 +1,93 @@
+& when (@layout-options[shell] = true) {
+  .layout {
+    .layout();
+  }
+
+  .flow {
+    width: 100%;
+    max-width: @layout[max-width];
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .flow-uncentered {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .aperture {
+    padding-left: @layout[aperture];
+    padding-right: @layout[aperture];
+  }
+
+  .marge {
+    margin-top: @layout[marge];
+    margin-bottom: @layout[marge];
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .interspace {
+    margin: 0 0 4rem 0;
+  }
+
+  .rule {
+    border: 0;
+    border-top: 1px solid @layout[rule-color];
+  }
+
+  .section {
+    padding-top: @layout[section-padding];
+    padding-bottom: @layout[section-padding];
+
+    @media screen and (max-width: @media[tablet]) {
+      padding-top: (@layout[section-padding] * 0.75);
+      padding-bottom: (@layout[section-padding] * 0.75);
+    }
+
+    @media screen and (max-width: @media[mobile]) {
+      padding-top: (@layout[section-padding] * 0.5);
+      padding-bottom: (@layout[section-padding] * 0.5);
+    }
+  }
+}
+
+& when (@layout-options[hr] = true) {
+  hr {
+    & when not (@layout[hr-margin-top] = false) {
+      margin-top: @layout[hr-margin-top];
+    }
+
+    & when not (@layout[hr-margin-bottom] = false) {
+      margin-bottom: @layout[hr-margin-bottom];
+    }
+
+    & when (isdefined(@media[tablet])) and not (@hr-media-margins[tablet-top] = false) {
+      @media screen and (max-width: @media[tablet]) {
+        margin-top: @hr-media-margins[tablet-top];
+      }
+    }
+
+    & when (isdefined(@media[tablet])) and not (@hr-media-margins[tablet-bottom] = false) {
+      @media screen and (max-width: @media[tablet]) {
+        margin-bottom: @hr-media-margins[tablet-bottom];
+      }
+    }
+
+    & when (isdefined(@media[mobile])) and not (@hr-media-margins[mobile-top] = false) {
+      @media screen and (max-width: @media[mobile]) {
+        margin-top: @hr-media-margins[mobile-top];
+      }
+    }
+
+    & when (isdefined(@media[mobile])) and not (@hr-media-margins[mobile-bottom] = false) {
+      @media screen and (max-width: @media[mobile]) {
+        margin-bottom: @hr-media-margins[mobile-bottom];
+      }
+    }
+  }
+}

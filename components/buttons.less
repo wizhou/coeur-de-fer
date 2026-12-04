@@ -1,0 +1,125 @@
+& when (@components-options[buttons] = true) {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-decoration: none;
+    user-select: none;
+    white-space: nowrap;
+    font-size: 1em;
+    font-weight: bold;
+    line-height: @typography[base-line-height];
+    border-width: 1px;
+    border-style: solid;
+    border-radius: @components[radius];
+    margin: 0.25em;
+    padding: 0.3em 0.6em;
+    cursor: pointer;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease,
+      opacity 0.25s ease;
+
+    .button-theme();
+
+    &-inline {
+      display: inline;
+    }
+
+    &-inline-block {
+      display: inline-flex;
+    }
+
+    &-block {
+      display: flex;
+      width: 100%;
+    }
+
+    &-unmarged {
+      margin: 0;
+    }
+
+    &-square {
+      border-radius: 0;
+      padding: 0.4em 0.6em;
+    }
+
+    &-circle {
+      border-radius: 50%;
+      width: 2.3em;
+      height: 2.3em;
+      padding: 0.4em;
+    }
+
+    &-tag {
+      border-radius: 2px;
+
+      &-strict {
+        pointer-events: none;
+      }
+    }
+
+    &-clean {
+      border-color: transparent;
+      background-color: transparent;
+
+      &:hover,
+      &.is-hover {
+        border-color: transparent;
+        background-color: transparent;
+        opacity: 0.75;
+      }
+    }
+
+    &-link {
+      border-color: transparent;
+      background-color: transparent;
+      font-weight: inherit;
+
+      &:hover,
+      &.is-hover {
+        border-color: transparent;
+        background-color: transparent;
+        text-decoration: underline;
+      }
+    }
+
+    &-icon {
+      width: 2.3em;
+      height: 2.3em;
+      padding: 0;
+
+      .icon {
+        margin: 0;
+        font-size: 1.25em;
+      }
+
+      .icon-loading {
+        display: none;
+      }
+
+      &.is-loading {
+        .icon {
+          display: none;
+        }
+
+        .icon-loading {
+          display: inline-block;
+          animation: rotate360 1.2s linear infinite;
+        }
+      }
+    }
+
+    .icon {
+      margin-right: 0.35em;
+      font-size: 1em;
+
+      [dir="rtl"] & {
+        margin-left: 0.35em;
+        margin-right: 0;
+      }
+    }
+  }
+}

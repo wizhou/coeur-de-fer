@@ -1,0 +1,46 @@
+// Options de génération des classes et règles de layout
+@layout-options: {
+  shell: true;
+  columns: true;
+  flex-utilities: true;
+  hr: true; // active les marges configurables sur <hr>
+};
+
+// Paramètres structurels du layout
+@layout: {
+  max-width: 960px;
+  columns-name: col-;
+  columns-total: 12;
+  columns-halfgap: false;
+  aperture: 1rem;
+  marge: 1rem;
+  section-padding: 3rem;
+  rule-color: currentColor;
+  hr-margin-top: 1.5rem;
+  hr-margin-bottom: 1.5rem;
+};
+
+// Marges optionnelles de <hr> indexées par point de rupture (@media)
+@hr-media-margins: {
+  tablet-top: 1.25rem;
+  tablet-bottom: 1.25rem;
+  mobile-top: 1rem;
+  mobile-bottom: 1rem;
+};
+
+// Points de rupture (desktop-first)
+@media: {
+  tablet: 760px;
+  mobile: 500px;
+};
+
+// Échelle de z-index
+@zindex: {
+  dropdown: 1000;
+  sticky: 1020;
+  fixed: 1030;
+  modal-backdrop: 1040;
+  modal: 1050;
+  popover: 1060;
+  tooltip: 1070;
+};

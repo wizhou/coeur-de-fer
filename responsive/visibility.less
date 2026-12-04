@@ -1,0 +1,17 @@
+& when (@responsive-options[visibility] = true) {
+  each(@media, .(@media-size, @media-name) {
+    // Masqué au-dessus du seuil (affiche l'élément uniquement à partir du point de rupture)
+    @media screen and (min-width: @media-size) {
+      .show-@{media-name} {
+        display: none !important;
+      }
+    }
+
+    // Masqué à partir du seuil en descendant (logique desktop-first)
+    @media screen and (max-width: @media-size) {
+      .hide-@{media-name} {
+        display: none !important;
+      }
+    }
+  });
+}

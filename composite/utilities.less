@@ -1,0 +1,59 @@
+& when (@composite-options[utilities] = true) {
+  .blur {
+    .blur(@composite[blur]);
+  }
+
+  .grayscale {
+    .grayscale(@composite[grayscale]);
+  }
+
+  .sepia {
+    .sepia(@composite[sepia]);
+  }
+
+  .invert {
+    .invert(@composite[invert]);
+  }
+
+  .brightness {
+    .brightness(@composite[brightness]);
+  }
+
+  .contrast {
+    .contrast(@composite[contrast]);
+  }
+
+  .saturate {
+    .saturate(@composite[saturate]);
+  }
+
+  .hue-rotate {
+    .hue-rotate(@composite[hue-rotate]);
+  }
+
+  .rotate {
+    .rotate(@composite[rotate]);
+  }
+
+  .scale {
+    .scale(@composite[scale], @composite[scale]);
+  }
+
+  .translate-x {
+    .translateX(@composite[translate]);
+  }
+
+  .translate-y {
+    .translateY(@composite[translate]);
+  }
+
+  .rotate-360 {
+    animation: rotate360 @composite[animation-duration] linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rotate-360 {
+      animation: none;
+    }
+  }
+}

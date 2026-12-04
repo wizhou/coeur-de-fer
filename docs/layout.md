@@ -1,192 +1,108 @@
-# Layout
+# Layout et grille (`layout/`)
 
-<p class="lead">Simple and basic classes to build efficent <em>macro</em> and <em>micro</em> layouts.</p>
+Le module **Layout** définit la coquille structurelle du site (`.layout`, `.flow`, `.aperture`, `.section`, `.row`), la grille en colonnes responsive (`.col-*`, `.offset-col-*`), les marges configurables de `<hr>`, ainsi que des classes utilitaires flexbox.
 
-Simple and basic classes to build efficent macro and micro layouts.
+---
 
-The intent of theses classes is to provide basic styles to use on layout creation. They can either be directed uppon macro or micro layout, organising elements on the page or guiding components.
+## 1. Fichiers du module
 
-Simple as it is, this system suffice to build a basic website, but its main intent is to be extended as needed for the project at hand.
+* **`config/layout.less`** : options d'activation (`@layout-options`), paramètres structurels (`@layout`), marges responsive de `<hr>` (`@hr-media-margins`), points de rupture (`@media`) et échelle `@zindex`.
+* **`functions/layout.less`** : mixins `.layout()`, `.generate-columns()`, `.column-self()` et helpers flexbox (`.flex-container()`, `.flex-center()`, `.flex-baseline()`, `.flex-normal()`).
+* **`layout/shell.less`** : coquille de page, conteneurs structurels et marges de `<hr>`.
+* **`layout/columns.less`** : génération des colonnes desktop et par point de rupture (`tablet`, `mobile`).
+* **`layout/flex.less`** : classes utilitaires d'alignement et de direction flexbox.
 
-Layout can be find into the `layout/shell.less` file.
+---
 
-****
+## 2. Configuration (`config/layout.less`)
 
-### Quickstart
+```less
+@layout-options: {
+  shell: true;
+  columns: true;
+  flex-utilities: true;
+  hr: true;
+};
 
-Classes are grouped inside the `.layout()` mixin. Usualy, it will be mix to the `body`, or the root container of the design, like `.app`. Doing so, all basic sections of the document will inherit layout classes. **This mixin is mandatory when using the layout system**, even if it can be sometime bypass with namespacing.
+@layout: {
+  max-width: 960px;
+  columns-name: col-;
+  columns-total: 12;
+  columns-halfgap: false;
+  aperture: 1rem;
+  marge: 1rem;
+  section-padding: 3rem;
+  rule-color: currentColor;
+  hr-margin-top: 1.5rem;
+  hr-margin-bottom: 1.5rem;
+};
 
-Layout mixin take arguments that can be modified within the configuration file. Theses drive the layout behavior and the construction of components like *the grid*.
+@hr-media-margins: {
+  tablet-top: 1.25rem;
+  tablet-bottom: 1.25rem;
+  mobile-top: 1rem;
+  mobile-bottom: 1rem;
+};
 
-At bare minimum, Layout is initialize like so :
-```` less
-body {
-  .layout(); // Initialize layout
-}
-````
+@media: {
+  tablet: 760px;
+  mobile: 500px;
+};
+```
 
-Layout can take few arguments to drive its construction.
+---
 
-```` less
-body {
-  .layout(
-    @max-width: @base[max-width], // 960px
-    @columns-name: @base[columns-name], // .col-
-    @columns-total: @base[columns-total], // 12
-    @columns-halfgap: @base[columns-halfgap], // false
-    @aperture: @base[aperture], // 1rem
-    @marge: @base[marge], // 1rem
-  );
-}
-````
+## 3. Coquille et conteneurs (`layout/shell.less`)
 
-****
+* **`.layout`** : conteneur racine (`min-height: 100vh`, `display: flex`, `flex-direction: column`, `box-sizing: border-box` sur tous les descendants).
+* **`.flow`** : centre le contenu et limite sa largeur à `@layout[max-width]` (`.flow-uncentered` annule le centrage automatique).
+* **`.aperture`** : ajoute des marges latérales internes (`@layout[aperture]`).
+* **`.section`** : espacement vertical de section (`@layout[section-padding]`), réduit automatiquement sur `tablet` (`0.75x`) et `mobile` (`0.5x`).
+* **`.row`** : conteneur flex multi-lignes (`display: flex; flex-wrap: wrap; width: 100%;`).
+* **`.rule`** : filet horizontal de séparation (`border-top: 1px solid @layout[rule-color]`).
+* **`.marge`** / **`.interspace`** : espacements verticaux structurels.
 
-### Base style
+---
 
-<p class="lead">Some styles are applyed directly onto the element which <code>.layout()</code> is mixed with.</p>
+## 4. Marges et comportement responsive de `<hr>` (`layout/shell.less`)
 
-The root container has the following styles. It's taking the whole avaliable space with a `width` of `100%` and a `min-height` of `100vh`.
+Lorsque `@layout-options[hr]` est activé (`true`), les marges verticales de base de `<hr>` suivent `@layout[hr-margin-top]` et `@layout[hr-margin-bottom]`.
 
-All children of the root container will have `box-sizing` set to `border-box` in order make their size include any border or padding they might have.
+La map optionnelle `@hr-media-margins` permet d'ajuster ces marges sur `tablet` et `mobile` (si ces points de rupture sont définis dans `@media`) :
 
-In order to fix a common footer problem and to properly display it at the page bottom, root container has a `display: flex` and its `flex-direction` is set to `column`. This insure to keep the default flow behavior of block succession while allowing for a nicer positionning of elements.
+```less
+@hr-media-margins: {
+  tablet-top: 1.25rem;
+  tablet-bottom: 1.25rem;
+  mobile-top: 1rem;
+  mobile-bottom: 1rem;
+};
+```
 
-****
+* Passer une valeur à `false` (dans `@layout` ou dans `@hr-media-margins`) évite d'émettre la propriété correspondante.
+* Mettre `@layout-options[hr]: false;` désactive les marges configurables de `<hr>`.
 
-### Flow
+---
 
-The flow **is the river bed that drive content through the website**. It is a class is given to any element that need to *go with the flow*.
+## 5. Grille en colonnes (`layout/columns.less`)
 
-This class make an element with a fixed max width, relative to media size, and center it inside its parent.
+Génère automatiquement les classes `.col-1` à `.col-12` et `.offset-col-1` à `.offset-col-12`, ainsi que leurs déclinaisons par point de rupture en desktop-first :
 
-<figure class="figure">
-  <img class="figure-image" src="{{ page.url | append: '/flow@2x.png' | relative_url }}" alt="">
-</figure>
+* **Tablette (`<= 760px`)** : `.tablet-col-1` à `.tablet-col-12`, `.offset-tablet-col-*`
+* **Mobile (`<= 500px`)** : `.mobile-col-1` à `.mobile-col-12`, `.offset-mobile-col-*`
 
-
-It is sized to the `@max-width` of the layout. It is intended to be used with base structural elements like *main* or *article*, but it may apply on other elements if needed. Within is parent, multiple flows can be appear, but they are not built to be nested.
-
-By default, flow is centered inside it's container, usualy the **root**. However, this behavior can be overrun by adding the `.flow-uncentered` class to it.
-
-````
-<main class="flow">
-  Some content…
-</main>
-````
-
-Non centered flow.
-````
-<main class="flow flow-uncentered">
-  Some non centered content…
-</main>
-````
-
-****
-
-
-### Row & columns
-
-<p class="lead">The grid system uses a containers, rows and columns to organise content. It's builded over flexbox for an effective and straight forward use.</p>
-
-<figure class="figure">
-  <img class="figure-image" src="{{ page.url | append: '/row@2x.png' | relative_url }}" alt="">
-</figure>
-
-A `row` is a horizontal part of the grid, here reduced to a simple `flex` element. It's a wrapper for columns. Thus, it contains multiples columns elements as direct children, themselves containing content.
-
-A `column` is a verticlal part of the grid. They are delimited in `width`, set in `perecentages`. Meaning that they are sized relativly to their context. Whenever the sum of columns width  overpass 100% of the context width, additional columns will be stack under the firsts ones.
-
-```` html
+```html
 <div class="row">
-  <div class="col-4">
-    Some content…
-  </div>
-  <div class="col-4">
-    Some content…
-  </div>
-  <div class="col-4">
-    Some content…
-  </div>
+  <div class="col-8 tablet-col-12">Colonne principale</div>
+  <div class="col-4 tablet-col-12">Colonne secondaire</div>
 </div>
-````
+```
 
-The total columns number is set to 12 by default. The column class name is composed of the prefix `.col-` and the number of the column size. So, each column size have it's own class, form `col-1` to `col-12`.
+---
 
-Columns may have a gap separating them. However, it is disabled by default. Whenever set, the gap is a numeric value added to the left and right `padding` of the column.
+## 6. Utilitaires Flexbox (`layout/flex.less`)
 
-Following variables allow to configure the columns in the `config.less` file..
-
-| Varibale name | Default value | Type |
-| ------------- | ------------- | ---- |
-| `@columns-name` | `col-` | String |
-| `@columns-total` | `12` | Number  |
-| `@columns-halfgap` | `false` | Number with unit or False  |
-
-#### Offseting columns
-
-Columns can be moved to the right with the `offset-*` classes. Theses increase the left margin of a column by * columns. Thus, `.offset-6` will push a column over six columns.
-
-<figure class="figure">
-  <img class="figure-image" src="{{ page.url | append: '/offset@2x.png' | relative_url }}" alt="">
-</figure>
-
-
-****
-
-
-### Aperture & Marge
-
-<p class="lead">Aperture and marge are positionning for elements</p>
-
-<figure class="figure">
-  <img class="figure-image" src="{{ page.url | append: '/aperture@2x.png' | relative_url }}" alt="">
-</figure>
-
-**Aperture** is used to create a gap between elements and is set with left and right `paddings`.
-
-**Marge** create a minimal spacing, and it set with `margin`. Margins are chosed to use their tendancy to collapse.
-
-Aperture and Marge can be used simultaneously on any element.
-
-```` html
-<div class="row">
-  <div class="col-12 aperture marge">
-    Some content…
-  </div>
-</main>
-````
-
-Aperture and Marge can be configured with the following variables in the `config.less` file.
-
-| Varibale name | Default value | Type |
-| ------------- | ------------- | ---- |
-| `@aperture` | `1rem` | Number with unit |
-| `@marge` | `1rem` | Number with unit  |
-
-
-****
-
-### Interspace
-
-An `interspace` is a simple horizontal blank space placed between two elements for spacing.
-
-```` html
-<main class="flow">
-  <div>Some content…</div>
-  <div class="interspace"></div>
-  <div>Some content…</div>
-</main>
-````
-
-### Rule
-
-The `rule` work similarly as the `interspace` and can create a horizontal space between to blocks or containers. However, the space is materialized by a horizontal line, similar to a `hr` element.
-
-```` html
-<main class="flow">
-  <div>Some content…</div>
-  <div class="rule"></div>
-  <div>Some content…</div>
-</main>
-````
+* **Direction** : `.flex-direction-row`, `.flex-direction-row-reverse`, `.flex-direction-column`, `.flex-direction-column-reverse`
+* **Justification (`justify-content`)** : `.justify-content-start`, `.justify-content-end`, `.justify-content-center`, `.justify-content-between`, `.justify-content-around`, `.justify-content-evenly`
+* **Alignement (`align-items`)** : `.align-items-start`, `.align-items-end`, `.align-items-center`, `.align-items-baseline`, `.align-items-stretch`
+* **Auto-alignement (`align-self`)** : `.align-self-auto`, `.align-self-start`, `.align-self-end`, `.align-self-center`, `.align-self-baseline`, `.align-self-stretch`

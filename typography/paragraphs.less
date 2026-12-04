@@ -1,0 +1,28 @@
+& when (@typography-options[paragraphs] = true) {
+  p,
+  .paragraph {
+    margin-bottom: @typography[base-margin];
+
+    &-no-margin {
+      margin-bottom: 0;
+    }
+  }
+
+  each(@paragraph-sizes, .(@exponent, @name) {
+    .@{name} {
+      font-size: .scale-type(
+        @exponent,
+        @typography[base-font-size],
+        @typography[base-type-ratio]
+      )[@result];
+
+      @media screen and (max-width: @media[mobile]) {
+        font-size: .scale-type(
+          @exponent,
+          @typography[base-font-size],
+          @typography[mobile-type-ratio]
+        )[@result];
+      }
+    }
+  });
+}

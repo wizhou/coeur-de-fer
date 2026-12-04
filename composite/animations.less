@@ -1,0 +1,17 @@
+& when (@composite-options[animations] = true) {
+  @keyframes rotate360 {
+    0% {
+      .rotate(0deg);
+    }
+
+    100% {
+      .rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .is-loading .icon-loading {
+      animation: none;
+    }
+  }
+}

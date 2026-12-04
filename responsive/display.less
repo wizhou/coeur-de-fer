@@ -1,0 +1,16 @@
+& when (@responsive-options[display] = true) {
+  each(@media, .(@media-size, @media-name) {
+    @media screen and (max-width: @media-size) {
+      .block-@{media-name}        { display: block; }
+      .inline-@{media-name}       { display: inline; }
+      .inline-block-@{media-name} { display: inline-block; }
+      .flex-@{media-name}         { display: flex; }
+      .inline-flex-@{media-name}  { display: inline-flex; }
+      .grid-@{media-name}         { display: grid; }
+      .inline-grid-@{media-name}  { display: inline-grid; }
+      .contents-@{media-name}     { display: contents; }
+      .flow-root-@{media-name}    { display: flow-root; }
+      .hidden-@{media-name}       { display: none; }
+    }
+  });
+}

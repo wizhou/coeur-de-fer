@@ -1,0 +1,56 @@
+& when (@forms-options[base] = true) {
+  .form {
+    &-group {
+      margin-bottom: @typography[base-margin];
+    }
+
+    &-element {
+      display: block;
+      position: relative;
+      width: 100%;
+      line-height: 1.5;
+      font-size: 1em;
+      padding: 0.3em 0.5em;
+      border: 1px solid @forms[border-color];
+      border-radius: @forms[radius];
+      background-color: transparent;
+      color: inherit;
+      transition:
+        color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+
+      &:focus-visible,
+      &.is-focus {
+        outline: none;
+        box-shadow: 0 0 0 0.16em @forms[focus-color];
+      }
+    }
+
+    &-check {
+      position: relative;
+      padding-left: 1.25em;
+      margin-bottom: @typography[base-margin];
+
+      &-input {
+        position: absolute;
+        left: 0;
+        top: 0.2em;
+        margin: 0;
+
+        &[type="checkbox"] {
+          appearance: checkbox;
+        }
+
+        &[type="radio"] {
+          appearance: radio;
+        }
+      }
+    }
+  }
+
+  label {
+    display: inline-block;
+    margin-bottom: @typography[base-margin];
+  }
+}

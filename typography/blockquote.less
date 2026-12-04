@@ -1,0 +1,17 @@
+& when (@typography-options[blockquote] = true) {
+  blockquote {
+    font-size: .scale-type(1)[@result];
+    margin-bottom: @typography[base-margin];
+  }
+
+  .blockquote-footer {
+    font-size: .scale-type(0)[@result];
+    margin-top: -@typography[base-margin];
+    margin-bottom: @typography[base-margin];
+    opacity: 0.75;
+
+    &::before {
+      content: "\2013 ";
+    }
+  }
+}

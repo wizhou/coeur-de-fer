@@ -1,1 +1,77 @@
-@import 'src/index.less';
+/**
+ * Cœur-de-fer — Point d'entrée principal de l'architecture LESS.
+ * Ordre de chargement :
+ *   1. config/     : variables, cartes et options d'activation
+ *   2. functions/  : mixins et helpers de calcul
+ *   3. reset/      : remise à zéro de base et accessibilité (:focus-visible)
+ *   4. layout/     : structure, colonnes, flexbox
+ *   5. typography/ : échelle modulaire, titres, paragraphes, listes, citations
+ *   6. components/ : boutons, figures, superpositions, formulaires, tableaux
+ *   7. composite/  : animations et utilitaires filtres/transformations
+ *   8. boxes/      : utilitaires d'arrondis et dégradés
+ *   9. utilities/  : utilitaires d'espacement et d'affichage statique
+ *  10. responsive/ : utilitaires d'affichage et de visibilité selon @media
+ *  11. theme/      : thème global optionnel (à importer en option selon le projet)
+ */
+
+// 1. Configuration centrale
+@import (less) 'config/color-scale';
+@import (less) 'config/layout';
+@import (less) 'config/typography';
+@import (less) 'config/forms';
+@import (less) 'config/tables';
+@import (less) 'config/components';
+@import (less) 'config/composite';
+@import (less) 'config/boxes';
+@import (less) 'config/utilities';
+@import (less) 'config/responsive';
+
+// 2. Fonctions et mixins
+@import (less) 'functions/color';
+@import (less) 'functions/layout';
+@import (less) 'functions/typography';
+@import (less) 'functions/forms';
+@import (less) 'functions/components';
+@import (less) 'functions/filter';
+@import (less) 'functions/transform';
+@import (less) 'functions/boxes';
+
+// 3. Reset
+@import (less) 'reset/reset';
+
+// 4. Layout
+@import (less) 'layout/shell';
+@import (less) 'layout/columns';
+@import (less) 'layout/flex';
+
+// 5. Typographie
+@import (less) 'typography/base';
+@import (less) 'typography/headings';
+@import (less) 'typography/paragraphs';
+@import (less) 'typography/lists';
+@import (less) 'typography/blockquote';
+
+// 6. Composants
+@import (less) 'components/buttons';
+@import (less) 'components/figure';
+@import (less) 'components/overlays';
+@import (less) 'components/forms';
+@import (less) 'components/tables';
+
+// 7. Composite
+@import (less) 'composite/animations';
+@import (less) 'composite/utilities';
+
+// 8. Boxes
+@import (less) 'boxes/utilities';
+
+// 9. Utilitaires (espacement, affichage statique, débordement, accessibilité)
+@import (less) 'utilities/spacing';
+@import (less) 'utilities/display';
+
+// 10. Responsive (en fin de chaîne pour conserver la priorité sur .flex / .block)
+@import (less) 'responsive/display';
+@import (less) 'responsive/visibility';
+
+// 11. Thème global optionnel (à décommenter si souhaité)
+// @import (less) 'theme/theme';

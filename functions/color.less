@@ -1,0 +1,28 @@
+.color-scale(@color, @degree) {
+  @spec: @color-scale[@@degree];
+  @mode: @spec[mode];
+  @amount: @spec[amount];
+  @method: @spec[method];
+
+  .color-scale-apply(@color, @mode, @amount, @method);
+}
+
+.color-scale-apply(@color, @mode, @amount, @method) when (@mode = saturate) and (@method = relative) {
+  @result: saturate(@color, @amount, relative);
+}
+
+.color-scale-apply(@color, @mode, @amount, @method) when (@mode = saturate) and not (@method = relative) {
+  @result: saturate(@color, @amount);
+}
+
+.color-scale-apply(@color, @mode, @amount, @method) when (@mode = desaturate) {
+  @result: desaturate(@color, @amount);
+}
+
+.color-scale-apply(@color, @mode, @amount, @method) when (@mode = tint) {
+  @result: tint(@color, @amount);
+}
+
+.color-scale-apply(@color, @mode, @amount, @method) when (@mode = none) {
+  @result: @color;
+}

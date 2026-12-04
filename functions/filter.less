@@ -1,0 +1,57 @@
+// Applique une fonction CSS filter
+.filter(@filter) {
+  filter: @filter;
+}
+
+.blur(@r) {
+  .filter(blur(@r));
+}
+
+.brightness(@amount) {
+  .filter(brightness(@amount));
+}
+
+.contrast(@amount) {
+  .filter(contrast(@amount));
+}
+
+.grayscale(@amount) {
+  .filter(grayscale(@amount));
+}
+
+.hue-rotate(@a) {
+  .filter(hue-rotate(@a));
+}
+
+.invert(@amount) {
+  .filter(invert(@amount));
+}
+
+.opacity(@amount) {
+  .filter(opacity(@amount));
+}
+
+.saturate(@amount) {
+  .filter(saturate(@amount));
+}
+
+.sepia(@amount) {
+  .filter(sepia(@amount));
+}
+
+// Ombre portée via filter: drop-shadow()
+.drop-shadow(@ox, @oy, @blur: null, @color: null) when (@blur = null) and (@color = null) {
+  .filter(drop-shadow(@ox @oy));
+}
+
+.drop-shadow(@ox, @oy, @blur: null, @color: null) when (@blur = null) and not (@color = null) {
+  .filter(drop-shadow(@ox @oy 0 @color));
+}
+
+.drop-shadow(@ox, @oy, @blur: null, @color: null) when not (@blur = null) and (@color = null) {
+  .filter(drop-shadow(@ox @oy @blur));
+}
+
+.drop-shadow(@ox, @oy, @blur: null, @color: null) when not (@blur = null) and not (@color = null) {
+  .filter(drop-shadow(@ox @oy @blur @color));
+}

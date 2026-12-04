@@ -1,0 +1,36 @@
+& when (@components-options[shadow] = true) {
+  .shadow {
+    .build-shadow();
+  }
+}
+
+& when (@components-options[tooltip] = true) {
+  .tooltip {
+    position: absolute;
+    top: -0.5em;
+    right: -0.5em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.2em;
+    height: 1.2em;
+    padding: 0.15em 0.35em;
+    border-radius: 999px;
+    font-size: 0.8em;
+    white-space: nowrap;
+    transition: opacity 0.25s ease;
+  }
+}
+
+& when (@components-options[paper] = true) {
+  .paper {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transform: scale(0);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1);
+    pointer-events: none;
+  }
+}

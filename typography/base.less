@@ -1,0 +1,165 @@
+& when (@typography-options[base] = true) {
+  html {
+    font-size: @typography[site-font-size];
+  }
+
+  body {
+    font-size: @typography[base-font-size];
+    font-weight: normal;
+    text-rendering: geometricPrecision;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    * {
+      line-height: @typography[base-line-height];
+    }
+
+    &.rtl {
+      direction: rtl;
+    }
+
+    &.ltr {
+      direction: ltr;
+    }
+  }
+
+  p,
+  li,
+  pre,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    word-break: break-word;
+    hyphens: auto;
+  }
+
+  b,
+  strong {
+    font-weight: bold;
+  }
+
+  i,
+  em,
+  dfn,
+  var {
+    font-style: italic;
+  }
+
+  del {
+    text-decoration: line-through;
+  }
+
+  u,
+  ins {
+    text-decoration: underline;
+  }
+
+  small,
+  .small {
+    font-size: .scale-type(-1)[@result];
+    font-weight: normal;
+  }
+
+  .uppercase {
+    text-transform: uppercase;
+  }
+
+  sup {
+    vertical-align: super;
+    font-size: .scale-type(-1)[@result];
+  }
+
+  sub {
+    vertical-align: sub;
+    font-size: .scale-type(-1)[@result];
+  }
+
+  mark,
+  .mark {
+    background-color: transparent;
+    color: inherit;
+    padding: 0.15em 0.25em;
+  }
+
+  pre,
+  code,
+  kbd,
+  samp {
+    font-family: monospace;
+  }
+
+  pre {
+    border: 1px solid currentColor;
+    border-radius: 0.2em;
+    margin: 1rem 0;
+    overflow-x: auto;
+    padding: 1rem;
+    width: 100%;
+
+    code {
+      display: block;
+      padding: 0;
+    }
+  }
+
+  code {
+    padding: 0.15em 0.3em;
+    border-radius: 0.2em;
+  }
+
+  kbd {
+    padding: 0.1em 0.3em;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+  }
+
+  a,
+  .link {
+    display: inline;
+    color: inherit;
+    border-bottom: 1px solid currentColor;
+    transition: opacity 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+    &:hover,
+    &.is-hover {
+      opacity: 0.75;
+    }
+
+    &-inline-block {
+      display: inline-block;
+    }
+
+    &-block {
+      display: block;
+    }
+
+    &-unbordered {
+      border-bottom: 0;
+
+      &:hover,
+      &.is-hover {
+        border-bottom: 0;
+      }
+    }
+
+    &:disabled,
+    &.is-disabled {
+      opacity: 0.4;
+      cursor: default;
+      pointer-events: none;
+    }
+  }
+
+  .hyphens,
+  .hyphens * {
+    hyphens: auto;
+  }
+
+  .no-hyphens,
+  .no-hyphens * {
+    hyphens: none;
+  }
+}

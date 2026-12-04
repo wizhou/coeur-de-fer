@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cœur-de-fer — Bac à sable & Exemples</title>
+  <!-- Compiler styles.less (qui importe index.less et theme/theme.less) vers styles.css -->
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Styles légers uniquement pour matérialiser les colonnes dans la démo */
+    .demo-box {
+      border: 1px dashed currentColor;
+      padding: 0.75rem;
+      border-radius: 0.25rem;
+    }
+    .demo-relative {
+      position: relative;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body class="layout">
+
+  <!-- En-tête de la coquille -->
+  <header class="section">
+    <div class="flow aperture">
+      <div class="flex justify-content-between align-items-center block-mobile gap-md">
+        <div>
+          <h1 class="headings-unmarged">Cœur-de-fer</h1>
+          <p class="lead paragraph-no-margin">Sous-couche CSS modulaire, neutre, desktop-first et opt-in.</p>
+        </div>
+        <nav aria-label="Navigation principale">
+          <ul class="list-inline flex gap-md">
+            <li class="list-inline-item"><a href="#typographie">Typographie</a></li>
+            <li class="list-inline-item"><a href="#grille">Grille &amp; Layout</a></li>
+            <li class="list-inline-item"><a href="#composants">Composants</a></li>
+            <li class="list-inline-item"><a href="#formulaires-tableaux">Formulaires &amp; Tableaux</a></li>
+            <li class="list-inline-item"><a href="#utilitaires">Utilitaires &amp; Responsive</a></li>
+          </ul>
+        </nav>
+      </div>
+      <hr class="rule mt-lg" />
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Typographie -->
+    <section id="typographie" class="section">
+      <div class="flow aperture">
+        <h2>1. Typographie et échelle modulaire</h2>
+        <p class="lead">Un paragraphe d'introduction (<code>.lead</code>) pour hiérarchiser le propos dès la première lecture.</p>
+        <p>
+          Voici un paragraphe standard avec du texte <strong>en gras</strong>, <em>en italique</em>,
+          du <code>code en ligne</code>, une touche clavier <kbd>Ctrl</kbd> + <kbd>S</kbd>,
+          et un <a href="#typographie">lien souligné par bordure</a>.
+        </p>
+
+        <div class="row mt-lg">
+          <div class="col-6 mobile-col-12 mb-md">
+            <h3>Hiérarchie des titres</h3>
+            <h1>Titre H1</h1>
+            <h2>Titre H2</h2>
+            <h3>Titre H3</h3>
+            <h4>Titre H4</h4>
+            <h5>Titre H5</h5>
+            <h6>Titre H6</h6>
+          </div>
+          <div class="col-6 mobile-col-12">
+            <h3>Variantes de paragraphes</h3>
+            <p class="canon paragraph-no-margin">Canon (+4)</p>
+            <p class="parangon paragraph-no-margin">Parangon (+3)</p>
+            <p class="headline paragraph-no-margin">Headline (+2)</p>
+            <p class="lead paragraph-no-margin">Lead (+1)</p>
+            <p class="cicero paragraph-no-margin">Cicero (0 — base)</p>
+            <p class="small-print paragraph-no-margin">Small-print (-1)</p>
+            <p class="pearl paragraph-no-margin">Pearl (-2)</p>
+          </div>
+        </div>
+
+        <blockquote class="mt-lg">
+          « Cœur-de-fer agit comme une sous-couche : il pose les proportions et la structure sans enfermer le design. »
+        </blockquote>
+        <p class="blockquote-footer">Notes d'architecture Cœur-de-fer</p>
+      </div>
+    </section>
+
+    <div class="flow aperture"><hr class="rule" /></div>
+
+    <!-- 2. Grille & Layout -->
+    <section id="grille" class="section">
+      <div class="flow aperture">
+        <h2>2. Grille en 12 colonnes et décalages</h2>
+        <p>Les colonnes s'adaptent automatiquement vers le bas grâce aux préfixes <code>.tablet-col-*</code> et <code>.mobile-col-*</code>.</p>
+
+        <div class="row mb-md">
+          <div class="col-4 mobile-col-12 mb-sm"><div class="demo-box">.col-4 .mobile-col-12</div></div>
+          <div class="col-4 mobile-col-12 mb-sm"><div class="demo-box">.col-4 .mobile-col-12</div></div>
+          <div class="col-4 mobile-col-12 mb-sm"><div class="demo-box">.col-4 .mobile-col-12</div></div>
+        </div>
+
+        <div class="row mb-md">
+          <div class="col-8 tablet-col-12 mb-sm"><div class="demo-box">.col-8 .tablet-col-12</div></div>
+          <div class="col-4 tablet-col-12 mb-sm"><div class="demo-box">.col-4 .tablet-col-12</div></div>
+        </div>
+
+        <div class="row">
+          <div class="col-6 offset-col-3 mobile-col-12"><div class="demo-box">.col-6 .offset-col-3</div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flow aperture"><hr class="rule" /></div>
+
+    <!-- 3. Composants -->
+    <section id="composants" class="section">
+      <div class="flow aperture">
+        <h2>3. Composants (boutons, pastilles, boîtes)</h2>
+
+        <h3>Boutons utilitaires (<code>.button</code>)</h3>
+        <div class="flex gap-sm mb-lg" style="flex-wrap: wrap;">
+          <button type="button" class="button button-unmarged">Bouton standard</button>
+          <a href="#composants" class="button button-unmarged">Lien bouton</a>
+          <button type="button" class="button button-unmarged button-square">Carré (.button-square)</button>
+          <button type="button" class="button button-unmarged button-clean">Épuré (.button-clean)</button>
+          <button type="button" class="button button-unmarged button-link">Lien (.button-link)</button>
+          <button type="button" class="button button-unmarged" disabled>Désactivé</button>
+          <div class="demo-relative">
+            <button type="button" class="button button-unmarged">Notifications</button>
+            <span class="tooltip demo-box" style="padding: 0.1em 0.4em;">3</span>
+          </div>
+        </div>
+
+        <h3>Arrondis par coin et par côté (<code>boxes/</code>)</h3>
+        <div class="row">
+          <div class="col-3 mobile-col-6 mb-sm"><div class="demo-box rounded-tl">.rounded-tl</div></div>
+          <div class="col-3 mobile-col-6 mb-sm"><div class="demo-box rounded-tr">.rounded-tr</div></div>
+          <div class="col-3 mobile-col-6 mb-sm"><div class="demo-box rounded-top">.rounded-top</div></div>
+          <div class="col-3 mobile-col-6 mb-sm"><div class="demo-box rounded-bottom">.rounded-bottom</div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flow aperture"><hr class="rule" /></div>
+
+    <!-- 4. Formulaires & Tableaux -->
+    <section id="formulaires-tableaux" class="section">
+      <div class="flow aperture">
+        <h2>4. Formulaires et tableaux</h2>
+
+        <div class="row">
+          <div class="col-6 tablet-col-12 mb-lg">
+            <h3>Formulaire structuré</h3>
+            <form action="#" method="post">
+              <div class="form-group">
+                <label for="demo-name">Nom complet</label>
+                <input id="demo-name" type="text" class="form-element" placeholder="Ex. Jeanne d'Arc" />
+              </div>
+
+              <div class="form-group">
+                <label for="demo-role">Rôle</label>
+                <select id="demo-role" class="form-element">
+                  <option>Web Designer</option>
+                  <option>Développeur Front-end</option>
+                  <option>Intégrateur</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="demo-msg">Message</label>
+                <textarea id="demo-msg" class="form-element" rows="3" placeholder="Votre message…"></textarea>
+              </div>
+
+              <div class="form-check">
+                <input id="demo-check" type="checkbox" class="form-check-input" />
+                <label for="demo-check">Accepter les conditions d'utilisation</label>
+              </div>
+
+              <button type="submit" class="button button-unmarged">Envoyer</button>
+            </form>
+          </div>
+
+          <div class="col-6 tablet-col-12">
+            <h3>Tableau standard et compact</h3>
+            <div class="overflow-x-auto mb-md">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Couche</th>
+                    <th>Rôle</th>
+                    <th>Opt-in</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>config/</code></td>
+                    <td>Variables et options</td>
+                    <td>Oui</td>
+                  </tr>
+                  <tr>
+                    <td><code>layout/</code></td>
+                    <td>Coquille, grille, flex</td>
+                    <td>Oui</td>
+                  </tr>
+                  <tr>
+                    <td><code>theme/</code></td>
+                    <td>Thème bleu ardoise optionnel</td>
+                    <td>Optionnel</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <table class="table table-compact table-borderless">
+              <thead>
+                <tr>
+                  <th>Point de rupture</th>
+                  <th>Seuil par défaut</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>tablet</code></td>
+                  <td><code>760px</code></td>
+                </tr>
+                <tr>
+                  <td><code>mobile</code></td>
+                  <td><code>500px</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flow aperture"><hr class="rule" /></div>
+
+    <!-- 5. Utilitaires & Responsive -->
+    <section id="utilitaires" class="section">
+      <div class="flow aperture">
+        <h2>5. Utilitaires et visibilité responsive</h2>
+        <p>Testez le redimensionnement de la fenêtre pour observer les classes <code>.hide-*</code> et <code>.show-*</code> :</p>
+
+        <div class="demo-box mb-sm hide-mobile">
+          Visible sur ordinateur et tablette — masqué sur mobile (<code>.hide-mobile</code>).
+        </div>
+        <div class="demo-box mb-sm show-mobile">
+          Visible uniquement sur mobile (<code>.show-mobile</code>).
+        </div>
+        <div class="demo-box hide-tablet">
+          Visible uniquement sur grand écran &gt; 760px (<code>.hide-tablet</code>).
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section">
+    <div class="flow aperture">
+      <hr class="rule mb-md" />
+      <p class="small-print paragraph-no-margin">Cœur-de-fer v2.0.0 — Page d'exemples et de vérification visuelle.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

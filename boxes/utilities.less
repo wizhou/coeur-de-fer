@@ -1,0 +1,37 @@
+& when (@boxes-options[utilities] = true) {
+  .rounded-tl {
+    .border-radius('tl', @boxes[radius]);
+  }
+
+  .rounded-tr {
+    .border-radius('tr', @boxes[radius]);
+  }
+
+  .rounded-br {
+    .border-radius('br', @boxes[radius]);
+  }
+
+  .rounded-bl {
+    .border-radius('bl', @boxes[radius]);
+  }
+
+  .rounded-top {
+    .border-radius-top-box(@boxes[radius]);
+  }
+
+  .rounded-right {
+    .border-radius-right-box(@boxes[radius]);
+  }
+
+  .rounded-bottom {
+    .border-radius-bottom-box(@boxes[radius]);
+  }
+
+  .rounded-left {
+    .border-radius-left-box(@boxes[radius]);
+  }
+
+  .gradient-box {
+    .gradient();
+  }
+}

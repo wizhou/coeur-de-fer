@@ -1,0 +1,9 @@
+& when (@layout-options[columns] = true) {
+  .generate-columns();
+
+  each(@media, .(@media-size, @media-name) {
+    @media screen and (max-width: @media-size) {
+      .generate-columns(~"@{media-name}-@{layout[columns-name]}");
+    }
+  });
+}

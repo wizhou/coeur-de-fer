@@ -1,0 +1,59 @@
+// Thème global optionnel Cœur-de-fer (orienté bleu ardoise / acier)
+// Toutes les variables sont surchargeables dans le projet ou le thème.
+// Passer une variable à `false` désactive la règle correspondante.
+
+@theme-bg:           #f4f7fa;
+@theme-text:         #2d3b42;
+@theme-link:         #2563eb;
+@theme-border:       #cbd5e1;
+@theme-rule:         #cbd5e1;
+@theme-selection-bg: #dbeafe;
+@theme-selection-fg: #1e3a8a;
+
+body {
+  & when not (@theme-bg = false) {
+    background-color: @theme-bg;
+  }
+
+  & when not (@theme-text = false) {
+    color: @theme-text;
+  }
+}
+
+& when not (@theme-link = false) {
+  a,
+  .link {
+    color: @theme-link;
+  }
+}
+
+& when not (@theme-border = false) {
+  .form-element,
+  table,
+  .table,
+  th,
+  td,
+  pre,
+  kbd {
+    border-color: @theme-border;
+  }
+}
+
+& when not (@theme-rule = false) {
+  .rule,
+  hr {
+    border-top-color: @theme-rule;
+  }
+}
+
+& when not (@theme-selection-bg = false) or not (@theme-selection-fg = false) {
+  ::selection {
+    & when not (@theme-selection-bg = false) {
+      background-color: @theme-selection-bg;
+    }
+
+    & when not (@theme-selection-fg = false) {
+      color: @theme-selection-fg;
+    }
+  }
+}

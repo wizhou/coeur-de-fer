@@ -1,0 +1,17 @@
+& when (@utilities-options[spacing] = true) {
+  each(@spacing-scale, .(@value, @key) {
+    .m-@{key} { margin: @value; }
+    .my-@{key} { margin-top: @value; margin-bottom: @value; }
+    .mx-@{key} { margin-left: @value; margin-right: @value; }
+    .mt-@{key} { margin-top: @value; }
+    .mb-@{key} { margin-bottom: @value; }
+
+    .p-@{key} { padding: @value; }
+    .py-@{key} { padding-top: @value; padding-bottom: @value; }
+    .px-@{key} { padding-left: @value; padding-right: @value; }
+    .pt-@{key} { padding-top: @value; }
+    .pb-@{key} { padding-bottom: @value; }
+
+    .gap-@{key} { gap: @value; }
+  });
+}

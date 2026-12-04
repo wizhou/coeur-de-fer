@@ -1,0 +1,59 @@
+& when (@typography-options[lists] = true) {
+  ul {
+    list-style: initial;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  ul,
+  ol {
+    padding-left: 1em;
+    margin: 1em 0;
+
+    ul,
+    ol {
+      padding-left: 1em;
+      margin-top: @typography[base-margin];
+    }
+
+    [dir="rtl"] & {
+      padding-left: unset;
+      padding-right: 1em;
+    }
+  }
+
+  dl {
+    dt {
+      font-weight: bold;
+      margin-bottom: @typography[base-margin];
+    }
+
+    dd {
+      padding-left: 1em;
+      margin-bottom: 1em;
+    }
+  }
+
+  .list {
+    &-unstyled {
+      list-style: none;
+    }
+
+    &-inline {
+      padding: 0;
+      display: block;
+
+      &-item,
+      .list-item {
+        display: inline-block;
+        margin: 0;
+      }
+    }
+
+    &-no-padding {
+      padding: 0;
+    }
+  }
+}

@@ -1,0 +1,64 @@
+// Helper pour styler un input[type=range] de façon transversale
+.range(
+  @class,
+  @main,
+  @mainFocus,
+  @thumb,
+  @track,
+  @trackFocus
+) {
+  input[type=range].@{class} {
+    appearance: none;
+    @main();
+  }
+
+  input[type=range].@{class}:focus {
+    outline: none;
+    @mainFocus();
+  }
+
+  input[type=range].@{class}::-webkit-slider-thumb {
+    appearance: none;
+    @thumb();
+  }
+
+  input[type=range].@{class}::-moz-range-thumb {
+    @thumb();
+  }
+
+  input[type=range].@{class}::-ms-thumb {
+    @thumb();
+  }
+
+  input[type=range].@{class}::-webkit-slider-runnable-track {
+    @track();
+  }
+
+  input[type=range].@{class}::-moz-range-track {
+    @track();
+  }
+
+  input[type=range].@{class}::-ms-track {
+    @track();
+  }
+
+  input[type=range].@{class}::-ms-fill-lower {
+    @track();
+  }
+
+  input[type=range].@{class}::-ms-fill-upper {
+    @track();
+  }
+
+  input[type=range].@{class}:focus::-webkit-slider-runnable-track {
+    @trackFocus();
+  }
+
+  input[type=range].@{class}:focus::-ms-fill-lower {
+    @trackFocus();
+  }
+
+  input[type=range].@{class}:focus::-ms-fill-upper {
+    @trackFocus();
+  }
+}

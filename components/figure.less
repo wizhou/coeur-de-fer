@@ -1,0 +1,80 @@
+& when (@components-options[figure] = true) {
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+
+    &.lazyload {
+      opacity: 0;
+    }
+
+    &.lazyloaded {
+      opacity: 1;
+    }
+  }
+
+  .figure {
+    position: relative;
+    width: 100%;
+
+    &-marged {
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    &-rounded {
+      border-radius: 0.3rem;
+      overflow: hidden;
+    }
+
+    img,
+    .img {
+      width: 100%;
+    }
+
+    figcaption,
+    .figcaption {
+      position: relative;
+      padding-top: 0.4em;
+      font-size: 0.9em;
+      opacity: 0.8;
+
+      &::before {
+        content: "\2014\00a0";
+      }
+    }
+
+    &-fixed {
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: "";
+        display: block;
+        padding-top: @components[figure-fixed-height];
+      }
+
+      &-image,
+      img,
+      .img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      figcaption,
+      .figcaption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 1em;
+        opacity: 1;
+      }
+    }
+  }
+}
