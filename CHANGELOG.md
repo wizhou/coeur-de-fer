@@ -6,12 +6,20 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [2.1.0] — 2026-12-04
+
+### Ajouté
+- **Variante responsive pour les marges de `<li>` (`config/typography.less`, `typography/lists.less`)** : ajout de la map `@li-media-margins` (`tablet-top`, `tablet-bottom`, `mobile-top`, `mobile-bottom`) compatible avec Parcel / LESS et désactivable clé par clé via `false`.
+
+---
+
 ## [2.0.0] — 2026-12-03
 
 Refonte majeure de l'architecture LESS vers une approche modulaire en 11 couches, neutre par défaut, **desktop-first** et **opt-in**.
 
 ### Ajouté
 - **Configuration granulaire (`config/`)** : cartes d'activation (`*-options`) et paramètres surchargeables par module (`color-scale`, `layout`, `typography`, `forms`, `tables`, `components`, `composite`, `boxes`, `utilities`, `responsive`).
+- **Marges configurables pour `<li>` (`config/typography.less`, `typography/lists.less`)** : option `@typography-options[list-items]` et clés `@typography[list-item-margin-top]` / `@typography[list-item-margin-bottom]` (désactivables via `false`, avec remise à zéro verticale sur `.list-inline-item` / `.list-item`).
 - **Marges configurables et responsives pour `<hr>` (`config/layout.less`, `layout/shell.less`)** : option `@layout-options[hr]`, paramètres `@layout[hr-margin-top]` / `@layout[hr-margin-bottom]` et map `@hr-media-margins` (`tablet-top`, `tablet-bottom`, `mobile-top`, `mobile-bottom`) avec désactivation possible via `false`.
 - **Échelle d'intensité couleur (`config/color-scale.less`, `functions/color.less`)** : remplacement de l'ancien système de palette par le mixin `.color-scale(@color, @degree)` (`tonic`, `strong`, `vibrant`, `major`, `mediant`, `minor`, `minute`).
 - **Thème global optionnel (`theme/theme.less`)** : base sobre orientée bleu ardoise / acier, désactivée par défaut dans `index.less` et configurable variable par variable (désactivation ciblée via `false`).

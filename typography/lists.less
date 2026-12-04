@@ -57,3 +57,47 @@
     }
   }
 }
+
+& when (@typography-options[list-items] = true) {
+  li {
+    & when not (@typography[list-item-margin-top] = false) {
+      margin-top: @typography[list-item-margin-top];
+    }
+
+    & when not (@typography[list-item-margin-bottom] = false) {
+      margin-bottom: @typography[list-item-margin-bottom];
+    }
+
+    & when (isdefined(@media[tablet])) and not (@li-media-margins[tablet-top] = false) {
+      @media screen and (max-width: @media[tablet]) {
+        margin-top: @li-media-margins[tablet-top];
+      }
+    }
+
+    & when (isdefined(@media[tablet])) and not (@li-media-margins[tablet-bottom] = false) {
+      @media screen and (max-width: @media[tablet]) {
+        margin-bottom: @li-media-margins[tablet-bottom];
+      }
+    }
+
+    & when (isdefined(@media[mobile])) and not (@li-media-margins[mobile-top] = false) {
+      @media screen and (max-width: @media[mobile]) {
+        margin-top: @li-media-margins[mobile-top];
+      }
+    }
+
+    & when (isdefined(@media[mobile])) and not (@li-media-margins[mobile-bottom] = false) {
+      @media screen and (max-width: @media[mobile]) {
+        margin-bottom: @li-media-margins[mobile-bottom];
+      }
+    }
+  }
+
+  .list-inline {
+    &-item,
+    .list-item {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+  }
+}

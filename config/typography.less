@@ -4,6 +4,7 @@
   headings: true;
   paragraphs: true;
   lists: true;
+  list-items: true; // active les marges configurables sur les <li>
   blockquote: true;
 };
 
@@ -25,8 +26,18 @@
   base-font-size: 1.065rem;
   base-line-height: calc(4px + 2ex + 4px);
   base-margin: 0.65em;
+  list-item-margin-top: false;
+  list-item-margin-bottom: 0.25em;
   base-type-ratio: @type-ratios[perfectFourth];
   mobile-type-ratio: @type-ratios[majorThird];
+};
+
+// Marges optionnelles des <li> indexées par point de rupture (@media)
+@li-media-margins: {
+  tablet-top: false;
+  tablet-bottom: 0.2em;
+  mobile-top: false;
+  mobile-bottom: 0.15em;
 };
 
 // Configuration des titres (h1 = exposant le plus élevé)
