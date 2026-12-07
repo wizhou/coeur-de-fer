@@ -107,3 +107,4 @@ Génère automatiquement les classes `.col-1` à `.col-12` et `.offset-col-1` à
 * **Justification (`justify-content`)** : `.justify-content-start`, `.justify-content-end`, `.justify-content-center`, `.justify-content-between`, `.justify-content-around`, `.justify-content-evenly`
 * **Alignement (`align-items`)** : `.align-items-start`, `.align-items-end`, `.align-items-center`, `.align-items-baseline`, `.align-items-stretch`
 * **Auto-alignement (`align-self`)** : `.align-self-auto`, `.align-self-start`, `.align-self-end`, `.align-self-center`, `.align-self-baseline`, `.align-self-stretch`
+* **Retour à la ligne (`flex-wrap`)** : `.flex-wrap`, `.flex-nowrap`, `.flex-wrap-reverse` (et leurs déclinaisons `.flex-wrap-{media}`, `.flex-nowrap-{media}`, `.flex-wrap-reverse-{media}` selon `@media`).

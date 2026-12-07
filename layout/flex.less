@@ -4,6 +4,10 @@
   .flex-direction-column { flex-direction: column; }
   .flex-direction-column-reverse { flex-direction: column-reverse; }
 
+  .flex-wrap { flex-wrap: wrap; }
+  .flex-nowrap { flex-wrap: nowrap; }
+  .flex-wrap-reverse { flex-wrap: wrap-reverse; }
+
   .justify-content-start { justify-content: flex-start; }
   .justify-content-end { justify-content: flex-end; }
   .justify-content-center { justify-content: center; }
@@ -23,4 +27,12 @@
   .align-self-center { align-self: center; }
   .align-self-baseline { align-self: baseline; }
   .align-self-stretch { align-self: stretch; }
+
+  each(@media, .(@media-size, @media-name) {
+    @media screen and (max-width: @media-size) {
+      .flex-wrap-@{media-name} { flex-wrap: wrap; }
+      .flex-nowrap-@{media-name} { flex-wrap: nowrap; }
+      .flex-wrap-reverse-@{media-name} { flex-wrap: wrap-reverse; }
+    }
+  });
 }
