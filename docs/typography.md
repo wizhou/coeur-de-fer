@@ -6,7 +6,7 @@ Le module **Typographie** établit une échelle modulaire fluide, des règles ne
 
 ## 1. Fichiers du module
 
-* **`config/typography.less`** : options d'activation (`@typography-options`), ratios musicaux (`@type-ratios`), paramètres de base (`@typography`), marges responsive des `<li>` (`@li-media-margins`), configuration des titres (`@headings`) et échelle des paragraphes (`@paragraph-sizes`).
+* **`config/typography.less`** : options d'activation (`@typography-options`), ratios musicaux (`@type-ratios`), paramètres de base (`@typography`), marges responsive des `<li>` (`@li-media-margins`), configuration des titres (`@headings`, incluant `min-font-size`) et échelle des paragraphes (`@paragraph-sizes`).
 * **`functions/typography.less`** : mixin `.scale-type(@exponent, @base, @ratio)` exposant la taille calculée dans `@result`.
 * **`typography/base.less`** : base `html` / `body`, styles inline (`strong`, `em`, `small`, `mark`, `del`, `ins`, `sup`, `sub`), blocs de code (`pre`, `code`, `kbd`), liens (`a`, `.link`) et césure (`.hyphens`, `.no-hyphens`).
 * **`typography/headings.less`** : hiérarchie `h1` à `h6` et `.h1` à `.h6` (`h1` étant le plus grand), plus `.headings-unmarged*`.
@@ -62,9 +62,10 @@ Sur mobile (`<= @media[mobile]`), les titres et variantes de paragraphes bascule
 
 ## 4. Titres et paragraphes
 
-* **Titres (`h1`–`h6` et `.h1`–`.h6`)** : `h1` utilise l'exposant `@headings[base-exponent]` (`4` par défaut) et chaque niveau suivant décrémente d'un cran jusqu'à `h6` (`-1`).
+* **Titres (`h1`–`h6` et `.h1`–`.h6`)** : `h1` utilise l'exposant `@headings[base-exponent]` (`4` par défaut) et chaque niveau suivant décrémente d'un cran jusqu'à `h6` (`-1`). Le paramètre `@headings[min-font-size]` (`1rem` par défaut) impose une taille minimale via `max(...)` sur desktop et mobile (désactivable avec `false`).
 * **Variantes de paragraphes** :
   * `.canon` (`+4`), `.parangon` (`+3`), `.headline` (`+2`), `.lead` (`+1`)
   * `.cicero` (`0`, taille de base)
   * `.small-print` (`-1`), `.pearl` (`-2`)
 * **Classe utilitaire `.uppercase`** : disponible indépendamment de `small` / `.small`.
+

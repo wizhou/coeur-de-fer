@@ -6,6 +6,14 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [2.1.1] — 2026-12-07
+
+### Ajouté
+- **Taille minimale configurable pour les titres (`config/typography.less`, `typography/headings.less`)** : ajout de `@headings[min-font-size]` (`1rem` par défaut, désactivable via `false`) appliqué via `max(...)` sur desktop et mobile.
+- **Configuration du `flex-wrap` de `.row` (`config/layout.less`, `layout/shell.less`)** : ajout de la clé `@layout[row-wrap]` (`wrap` par défaut, surchargeable en `nowrap` / `wrap-reverse` ou désactivable via `false`).
+
+---
+
 ## [2.1.0] — 2026-12-04
 
 ### Ajouté

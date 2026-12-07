@@ -1,23 +1,38 @@
 & when (@typography-options[headings] = true) {
   each(range(6), {
     @exponent: (@headings[base-exponent] - (@value - 1));
+    @desktop-size: .scale-type(
+      @exponent,
+      @typography[base-font-size],
+      @typography[base-type-ratio]
+    )[@result];
+    @mobile-size: .scale-type(
+      @exponent,
+      @typography[base-font-size],
+      @typography[mobile-type-ratio]
+    )[@result];
 
     h@{value},
     .h@{value} {
-      font-size: .scale-type(
-        @exponent,
-        @typography[base-font-size],
-        @typography[base-type-ratio]
-      )[@result];
+      & when not (@headings[min-font-size] = false) {
+        font-size: max(@desktop-size, @headings[min-font-size]);
+      }
+
+      & when (@headings[min-font-size] = false) {
+        font-size: @desktop-size;
+      }
+
       line-height: @typography[base-line-height];
       font-weight: @headings[font-weight];
 
       @media screen and (max-width: @media[mobile]) {
-        font-size: .scale-type(
-          @exponent,
-          @typography[base-font-size],
-          @typography[mobile-type-ratio]
-        )[@result];
+        & when not (@headings[min-font-size] = false) {
+          font-size: max(@mobile-size, @headings[min-font-size]);
+        }
+
+        & when (@headings[min-font-size] = false) {
+          font-size: @mobile-size;
+        }
       }
     }
 

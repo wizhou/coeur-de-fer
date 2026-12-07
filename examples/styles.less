@@ -9,3 +9,43 @@
 
 // Active le thème optionnel bleu ardoise par défaut
 @import (less) '../theme/theme.less';
+
+body {
+  .montserrat-fer();
+}
+
+// <weight>: Use a value from 100 to 900
+// <uniquifier>: Use a unique and descriptive class name
+
+.montserrat-fer {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+
+@layout: {
+  max-width: 960px;
+  columns-name: col-;
+  columns-total: 12;
+  columns-halfgap: false;
+  row-wrap: no-wrap;
+  aperture: 1rem;
+  marge: 1rem;
+  section-padding: 3rem;
+  rule-color: currentColor;
+  hr-margin-top: 1.5rem;
+  hr-margin-bottom: 1.5rem;
+};
+
+@typography: {
+  site-font-size: 16px;
+  base-font-size: 1.065rem;
+  base-line-height: calc(4px + 2ex + 4px);
+  base-margin: 0.65em;
+  list-item-margin-top: false;
+  list-item-margin-bottom: 0.25em;
+  base-type-ratio: @type-ratios[perfectFourth];
+  mobile-type-ratio: @type-ratios[majorThird];
+};
+

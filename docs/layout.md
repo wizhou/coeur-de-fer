@@ -6,9 +6,9 @@ Le module **Layout** définit la coquille structurelle du site (`.layout`, `.flo
 
 ## 1. Fichiers du module
 
-* **`config/layout.less`** : options d'activation (`@layout-options`), paramètres structurels (`@layout`), marges responsive de `<hr>` (`@hr-media-margins`), points de rupture (`@media`) et échelle `@zindex`.
+* **`config/layout.less`** : options d'activation (`@layout-options`), paramètres structurels (`@layout`, incluant `row-wrap` pour `.row`), marges responsive de `<hr>` (`@hr-media-margins`), points de rupture (`@media`) et échelle `@zindex`.
 * **`functions/layout.less`** : mixins `.layout()`, `.generate-columns()`, `.column-self()` et helpers flexbox (`.flex-container()`, `.flex-center()`, `.flex-baseline()`, `.flex-normal()`).
-* **`layout/shell.less`** : coquille de page, conteneurs structurels et marges de `<hr>`.
+* **`layout/shell.less`** : coquille de page, conteneurs structurels (`flex-wrap` de `.row` piloté par `@layout[row-wrap]`) et marges de `<hr>`.
 * **`layout/columns.less`** : génération des colonnes desktop et par point de rupture (`tablet`, `mobile`).
 * **`layout/flex.less`** : classes utilitaires d'alignement et de direction flexbox.
 
@@ -29,6 +29,7 @@ Le module **Layout** définit la coquille structurelle du site (`.layout`, `.flo
   columns-name: col-;
   columns-total: 12;
   columns-halfgap: false;
+  row-wrap: wrap;
   aperture: 1rem;
   marge: 1rem;
   section-padding: 3rem;
@@ -58,7 +59,7 @@ Le module **Layout** définit la coquille structurelle du site (`.layout`, `.flo
 * **`.flow`** : centre le contenu et limite sa largeur à `@layout[max-width]` (`.flow-uncentered` annule le centrage automatique).
 * **`.aperture`** : ajoute des marges latérales internes (`@layout[aperture]`).
 * **`.section`** : espacement vertical de section (`@layout[section-padding]`), réduit automatiquement sur `tablet` (`0.75x`) et `mobile` (`0.5x`).
-* **`.row`** : conteneur flex multi-lignes (`display: flex; flex-wrap: wrap; width: 100%;`).
+* **`.row`** : conteneur flex (`display: flex; width: 100%;`) dont le retour à la ligne est piloté par `@layout[row-wrap]` (`wrap` par défaut ; accepte `nowrap`, `wrap-reverse` ou `false` pour ne pas émettre `flex-wrap`).
 * **`.rule`** : filet horizontal de séparation (`border-top: 1px solid @layout[rule-color]`).
 * **`.marge`** / **`.interspace`** : espacements verticaux structurels.
 

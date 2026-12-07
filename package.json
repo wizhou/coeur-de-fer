@@ -1,6 +1,6 @@
 {
   "name": "@wizhou/coeur-de-fer",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Modular, neutral, desktop-first and opt-in LESS framework for building custom websites",
   "homepage": "https://github.com/wizhou/coeur-de-fer#readme",
   "main": "index.less",

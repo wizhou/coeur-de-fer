@@ -27,8 +27,11 @@
 
   .row {
     display: flex;
-    flex-wrap: wrap;
     width: 100%;
+
+    & when not (@layout[row-wrap] = false) {
+      flex-wrap: @layout[row-wrap];
+    }
   }
 
   .interspace {

@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cœur-de-fer — Bac à sable & Exemples</title>
   <!-- Compiler styles.less (qui importe index.less et theme/theme.less) vers styles.css -->
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet/less" type="text/css" href="styles.less" />
+  <script src="https://cdn.jsdelivr.net/npm/less" ></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
   <style>
     /* Styles légers uniquement pour matérialiser les colonnes dans la démo */
     .demo-box {
@@ -92,13 +97,13 @@
         <h2>2. Grille en 12 colonnes et décalages</h2>
         <p>Les colonnes s'adaptent automatiquement vers le bas grâce aux préfixes <code>.tablet-col-*</code> et <code>.mobile-col-*</code>.</p>
 
-        <div class="row mb-md">
+        <div class="row mb-md gap-sm">
           <div class="col-4 mobile-col-12 mb-sm"><div class="demo-box">.col-4 .mobile-col-12</div></div>
           <div class="col-4 mobile-col-12 mb-sm"><div class="demo-box">.col-4 .mobile-col-12</div></div>
           <div class="col-4 mobile-col-12 mb-sm"><div class="demo-box">.col-4 .mobile-col-12</div></div>
         </div>
 
-        <div class="row mb-md">
+        <div class="row mb-md gap-sm">
           <div class="col-8 tablet-col-12 mb-sm"><div class="demo-box">.col-8 .tablet-col-12</div></div>
           <div class="col-4 tablet-col-12 mb-sm"><div class="demo-box">.col-4 .tablet-col-12</div></div>
         </div>
@@ -131,7 +136,7 @@
         </div>
 
         <h3>Arrondis par coin et par côté (<code>boxes/</code>)</h3>
-        <div class="row">
+        <div class="row gap-sm">
           <div class="col-3 mobile-col-6 mb-sm"><div class="demo-box rounded-tl">.rounded-tl</div></div>
           <div class="col-3 mobile-col-6 mb-sm"><div class="demo-box rounded-tr">.rounded-tr</div></div>
           <div class="col-3 mobile-col-6 mb-sm"><div class="demo-box rounded-top">.rounded-top</div></div>
@@ -147,7 +152,7 @@
       <div class="flow aperture">
         <h2>4. Formulaires et tableaux</h2>
 
-        <div class="row">
+        <div class="row gap-xl">
           <div class="col-6 tablet-col-12 mb-lg">
             <h3>Formulaire structuré</h3>
             <form action="#" method="post">
