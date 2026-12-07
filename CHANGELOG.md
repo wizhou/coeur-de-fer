@@ -6,15 +6,26 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [2.2.3] — 2026-12-07
+
+### Ajouté
+- **Réinitialisation d'offset responsive `.{media}-no-offset` (`layout/columns.less`)** : ajout de la classe `.{media}-no-offset` (`margin-left: 0`) dans la boucle `@media` afin d'annuler un décalage de colonnes sur les points de rupture, accompagnée de la mise à jour de `docs/layout.md`.
+
+---
+
 ## [2.2.2] — 2026-12-07
 
 ### Corrigé
 - **Évaluation de `.color-scale(@color, @degree)` (`functions/color.less`)** : remplacement de l'accès dynamique `@color-scale[@@degree]` par des gardes explicites sur les degrés de l'échelle (`tonic`, `strong`, `vibrant`, `major`, `mediant`, `minor`, `minute`) afin d'éviter l'erreur `Could not evaluate variable call @color-scale` lors de la compilation LESS avec Parcel.
 
+---
+
 ## [2.2.1] — 2026-12-07
 
 ### Ajouté
 - **Classes utilitaires `flex-wrap` (`layout/flex.less`)** : ajout de `.flex-wrap`, `.flex-nowrap` et `.flex-wrap-reverse` ainsi que de leurs variantes par point de rupture (`@media`), accompagnées de la mise à jour de `docs/layout.md`.
+
+---
 
 ## [2.2.0] — 2026-12-07
 
