@@ -6,6 +6,11 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [2.2.2] — 2026-12-07
+
+### Corrigé
+- **Évaluation de `.color-scale(@color, @degree)` (`functions/color.less`)** : remplacement de l'accès dynamique `@color-scale[@@degree]` par des gardes explicites sur les degrés de l'échelle (`tonic`, `strong`, `vibrant`, `major`, `mediant`, `minor`, `minute`) afin d'éviter l'erreur `Could not evaluate variable call @color-scale` lors de la compilation LESS avec Parcel.
+
 ## [2.2.1] — 2026-12-07
 
 ### Ajouté

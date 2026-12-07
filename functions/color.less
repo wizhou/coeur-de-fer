@@ -1,28 +1,31 @@
 .color-scale(@color, @degree) {
-  @spec: @color-scale[@@degree];
-  @mode: @spec[mode];
-  @amount: @spec[amount];
-  @method: @spec[method];
-
-  .color-scale-apply(@color, @mode, @amount, @method);
+  .color-scale-value(@color, @degree);
 }
 
-.color-scale-apply(@color, @mode, @amount, @method) when (@mode = saturate) and (@method = relative) {
-  @result: saturate(@color, @amount, relative);
+.color-scale-value(@color, tonic) {
+  @result: saturate(@color, 45%, relative);
 }
 
-.color-scale-apply(@color, @mode, @amount, @method) when (@mode = saturate) and not (@method = relative) {
-  @result: saturate(@color, @amount);
+.color-scale-value(@color, strong) {
+  @result: saturate(@color, 30%, relative);
 }
 
-.color-scale-apply(@color, @mode, @amount, @method) when (@mode = desaturate) {
-  @result: desaturate(@color, @amount);
+.color-scale-value(@color, vibrant) {
+  @result: saturate(@color, 15%, relative);
 }
 
-.color-scale-apply(@color, @mode, @amount, @method) when (@mode = tint) {
-  @result: tint(@color, @amount);
-}
-
-.color-scale-apply(@color, @mode, @amount, @method) when (@mode = none) {
+.color-scale-value(@color, major) {
   @result: @color;
+}
+
+.color-scale-value(@color, mediant) {
+  @result: desaturate(@color, 15%);
+}
+
+.color-scale-value(@color, minor) {
+  @result: tint(@color, 45%);
+}
+
+.color-scale-value(@color, minute) {
+  @result: tint(@color, 70%);
 }
