@@ -6,6 +6,14 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [2.2.4] — 2026-12-08
+
+### Ajouté
+
+- **Variante `.row-nowrap-{media}` (`layout/shell.less`)** : ajout des classes utilitaires maintenant `.row` en `nowrap` et repassant en `wrap` sous chaque point de rupture de `@media`.
+
+---
+
 ## [2.2.3] — 2026-12-07
 
 ### Ajouté

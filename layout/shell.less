@@ -34,6 +34,16 @@
     }
   }
 
+  each(@media, .(@media-size, @media-name) {
+    .row-nowrap-@{media-name} {
+      flex-wrap: nowrap;
+
+      @media screen and (max-width: @media-size) {
+        flex-wrap: wrap;
+      }
+    }
+  });
+
   .interspace {
     margin: 0 0 4rem 0;
   }

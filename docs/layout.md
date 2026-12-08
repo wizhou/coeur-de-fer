@@ -62,6 +62,7 @@ Le module **Layout** définit la coquille structurelle du site (`.layout`, `.flo
 * **`.row`** : conteneur flex (`display: flex; width: 100%;`) dont le retour à la ligne est piloté par `@layout[row-wrap]` (`wrap` par défaut ; accepte `nowrap`, `wrap-reverse` ou `false` pour ne pas émettre `flex-wrap`).
 * **`.rule`** : filet horizontal de séparation (`border-top: 1px solid @layout[rule-color]`).
 * **`.marge`** / **`.interspace`** : espacements verticaux structurels.
+* **`.row-nowrap-{media}`** : applique `flex-wrap: nowrap;` sur `.row` et repasse en `flex-wrap: wrap;` sous `@media[{media}]` (ex. `.row-nowrap-tablet`, `.row-nowrap-mobile`).
 
 ---
 
@@ -89,8 +90,8 @@ La map optionnelle `@hr-media-margins` permet d'ajuster ces marges sur `tablet` 
 
 Génère automatiquement les classes `.col-1` à `.col-12` et `.offset-col-1` à `.offset-col-12`, ainsi que leurs déclinaisons par point de rupture en desktop-first :
 
-* **Tablette (`<= 760px`)** : `.tablet-col-1` à `.tablet-col-12`, `.offset-tablet-col-*`
-* **Mobile (`<= 500px`)** : `.mobile-col-1` à `.mobile-col-12`, `.offset-mobile-col-*`
+* **Tablette (`<= 760px` / selon `@media`)** : `.tablet-col-1` à `.tablet-col-12`, `.offset-tablet-col-1` à `.offset-tablet-col-12` et `.tablet-no-offset` (`margin-left: 0`)
+* **Mobile (`<= 500px` / selon `@media`)** : `.mobile-col-1` à `.mobile-col-12`, `.offset-mobile-col-1` à `.offset-mobile-col-12` et `.mobile-no-offset` (`margin-left: 0`)
 
 ```html
 <div class="row">
