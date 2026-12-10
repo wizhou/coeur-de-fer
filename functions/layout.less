@@ -112,3 +112,41 @@
 ) {
   .flex-container(@wrap, @direction, normal, normal, normal);
 }
+
+.generate-grid-columns(@prefix: ~"", @count: @layout[grid-columns-total]) when (isnumber(@count)) and (@count > 0) {
+  .loop(@i) when (@i > 0) {
+    .loop(@i - 1);
+
+    .@{prefix}grid-col-@{i} {
+      grid-template-columns: repeat(@i, 1fr);
+    }
+  }
+
+  .loop(@count);
+}
+
+.generate-grid-spans(@prefix: ~"", @count: @layout[grid-columns-total]) when (isnumber(@count)) and (@count > 0) {
+  .loop(@i) when (@i > 0) {
+    .loop(@i - 1);
+
+    .@{prefix}grid-span-@{i} {
+      grid-column: span @i;
+    }
+
+    .@{prefix}grid-row-span-@{i} {
+      grid-row: span @i;
+    }
+  }
+
+  .loop(@count);
+}
+
+.generate-grid-fluid(@prefix: ~"", @min-width: @layout[grid-min-col-width]) {
+  .@{prefix}grid-auto-fit {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, @min-width), 1fr));
+  }
+
+  .@{prefix}grid-auto-fill {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, @min-width), 1fr));
+  }
+}

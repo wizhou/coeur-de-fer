@@ -1,0 +1,29 @@
+& when (@layout-options[grid] = true) {
+  .grid {
+    display: grid;
+
+    & when not (@layout[grid-gap] = false) {
+      gap: @layout[grid-gap];
+    }
+  }
+
+  .generate-grid-columns();
+  .generate-grid-spans();
+  .generate-grid-fluid();
+
+  .grid-col-full {
+    grid-column: 1 / -1;
+  }
+
+  each(@media, .(@media-size, @media-name) {
+    @media screen and (max-width: @media-size) {
+      .generate-grid-columns(~"@{media-name}-");
+      .generate-grid-spans(~"@{media-name}-");
+      .generate-grid-fluid(~"@{media-name}-");
+
+      .@{media-name}-grid-col-full {
+        grid-column: 1 / -1;
+      }
+    }
+  });
+}

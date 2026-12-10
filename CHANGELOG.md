@@ -6,6 +6,16 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [2.3.0] — 2026-12-10
+
+### Ajouté
+- **Helpers CSS Grid (`config/layout.less`, `functions/layout.less`, `layout/grid.less`, `index.less`)** :
+  - Ajout de l'option `@layout-options[grid]` (`true` par défaut) et des paramètres `@layout[grid-columns-total]` (`12`), `@layout[grid-min-col-width]` (`16rem`) et `@layout[grid-gap]` (`false`).
+  - Ajout du conteneur `.grid`, des classes de colonnes répétées `.grid-col-1` à `.grid-col-12` (`grid-template-columns: repeat(N, 1fr)`), des grilles fluides `.grid-auto-fit` et `.grid-auto-fill` (`minmax(min(100%, @min-width), 1fr)`), des étendues `.grid-span-*` (`grid-column: span N`), `.grid-row-span-*` (`grid-row: span N`) et `.grid-col-full` (`grid-column: 1 / -1`), ainsi que leurs déclinaisons responsives sous `@media`.
+  - Mise à jour de `docs/layout.md` et `README.md`.
+
+---
+
 ## [2.2.4] — 2026-12-08
 
 ### Ajouté

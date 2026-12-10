@@ -31,7 +31,7 @@ git submodule add https://github.com/wizhou/coeur-de-fer.git coeur-de-fer
 
 ### Prérequis et compilation
 
-Cœur-de-fer s'appuie sur **LESS** (version `4.2.0` ou supérieure). Vous pouvez le compiler avec `lessc` ou un bundler comme **Parcel** :
+Cœur-de-fer s'appuie sur **LESS** (version 4.2.0 ou supérieure). Vous pouvez le compiler avec `lessc` ou un bundler comme **Parcel** :
 
 ```bash
 npm i less -D
@@ -48,18 +48,9 @@ Importez `index.less` au début de votre feuille principale, puis surchargez les
 @import (less) '@wizhou/coeur-de-fer/index.less';
 
 // Exemple de personnalisation
-@layout: {
-  max-width: 1140px;
-};
-
-@typography: {
-  base-type-ratio: @type-ratios[majorThird];
-};
-
-@responsive-options: {
-  visibility: true;
-  display: true;
-};
+@layout[max-width]: 1140px;
+@typography[base-type-ratio]: @type-ratios[majorThird];
+@responsive-options[display]: true;
 ```
 
 ### Structure HTML de base (la coquille `.layout`)
@@ -95,9 +86,9 @@ Importez `index.less` au début de votre feuille principale, puis surchargez les
 L'ordre d'import dans `index.less` suit 11 couches strictes :
 
 1. **`config/`** : cartes de configuration et drapeaux d'activation (`*-options`). Ne génère aucun CSS.
-2. **`functions/`** : mixins et helpers de calcul (`.color-scale`, `.scale-type`, `.generate-columns`, `.flex-*`, `.button-theme`, `.build-shadow`, `.range`, filtres, transformations, bordures/dégradés). Ne génère aucun CSS.
+2. **`functions/`** : mixins et helpers de calcul (`.color-scale`, `.scale-type`, `.generate-columns`, `.generate-grid-*`, `.flex-*`, `.button-theme`, `.build-shadow`, `.range`, filtres, transformations, bordures/dégradés). Ne génère aucun CSS.
 3. **`reset/`** : remise à zéro HTML5, médias fluides et `:focus-visible` accessible.
-4. **`layout/`** : coquille (`.layout`, `.flow`, `.aperture`, `.section`, `.row`), grille de colonnes (`.col-*`) et classes flexbox.
+4. **`layout/`** : coquille (`.layout`, `.flow`, `.aperture`, `.section`, `.row`), grille de colonnes Flexbox (`.col-*`), système CSS Grid (`.grid`, `.grid-col-*`, `.grid-auto-fit`, `.grid-span-*`) et classes Flexbox.
 5. **`typography/`** : échelle modulaire, titres (`h1` au sommet), paragraphes, listes et citations.
 6. **`components/`** : boutons (`.button`), médias (`.figure`), superpositions (`.shadow`, `.tooltip`, `.paper`), formulaires (`.form-*`) et tableaux (`.table`).
 7. **`composite/`** : animation `@keyframes rotate360` et utilitaires de filtres/transformations.
@@ -110,7 +101,7 @@ L'ordre d'import dans `index.less` suit 11 couches strictes :
 
 ## Documentation détaillée
 
-* [Layout et grille](docs/layout.md)
+* [Layout et grille (Flexbox & CSS Grid)](docs/layout.md)
 * [Typographie](docs/typography.md)
 * [Couleur et thème](docs/couleur.md)
 * [Formulaires et tableaux](docs/formulaires-tableaux.md)
